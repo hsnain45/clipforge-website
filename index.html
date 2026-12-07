@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipForge — Subtitle-First Video Editor for Android</title>
+<meta name="description" content="ClipForge is an offline-first Android video editor built subtitles-first. No ads, no uploads, no watermark. Free forever, with an honest Pro tier.">
+<style>
+  :root{
+    --bg:#0c0f0a; --panel:#141810; --panel2:#1a2013; --line:#2a331f;
+    --ink:#eef2e4; --muted:#a9b39a; --olive:#a3b86b; --olive2:#c6d68f;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--olive2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;background:rgba(12,15,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;gap:26px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+  .logo .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--olive),#5c7038);display:grid;place-items:center;color:#0c0f0a;font-size:17px}
+  .nav nav{margin-left:auto;display:flex;gap:22px}
+  .nav nav a{color:var(--muted);text-decoration:none;font-size:15px}
+  .nav nav a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--olive);color:#10130b;font-weight:700;padding:12px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+  .btn:hover{background:var(--olive2)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .hero{padding:84px 0 60px;text-align:center}
+  .hero h1{font-size:52px;line-height:1.08;letter-spacing:-1px;max-width:760px;margin:0 auto}
+  .hero h1 em{font-style:normal;color:var(--olive)}
+  .hero p{color:var(--muted);font-size:19px;max-width:640px;margin:22px auto 32px}
+  .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero .fine{margin-top:16px;font-size:13.5px;color:var(--muted)}
+  .strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 15px;font-size:13.5px;color:var(--muted)}
+  .chip b{color:var(--ink)}
+  section{padding:56px 0}
+  h2{font-size:32px;letter-spacing:-.5px;margin-bottom:10px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:34px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .ic{font-size:24px;margin-bottom:12px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:step}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--olive);color:#10130b;font-weight:800;margin-bottom:12px}
+  .step h3{font-size:16.5px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:14.5px}
+  .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .price{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .price.pro{border-color:var(--olive);background:var(--panel2)}
+  .price .amt{font-size:34px;font-weight:800;margin:6px 0}
+  .price .amt span{font-size:15px;color:var(--muted);font-weight:400}
+  .price ul{list-style:none;margin-top:14px;color:var(--muted);font-size:15px}
+  .price li{padding:5px 0;border-top:1px dashed var(--line)}
+  .price li:first-child{border-top:0}
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:14px}
+  footer .row{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+  footer nav{margin-left:auto;display:flex;gap:20px}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--ink)}
+  @media(max-width:640px){.hero h1{font-size:36px}.hero{padding:56px 0 40px}.nav nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="./"><span class="mark">✂</span>ClipForge</a>
+  <nav>
+    <a href="#features">Features</a><a href="#how">How to use</a>
+    <a href="#pricing">Pricing</a><a href="privacy.html">Privacy</a>
+  </nav>
+  <a class="btn" href="#download" style="padding:9px 16px">Download</a>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Edit short videos <em>subtitles first</em> — fully offline.</h1>
+    <p>ClipForge is an Android video editor built for creators who want their words on screen. No uploads, no cloud, no ads — your videos never leave your phone.</p>
+    <div class="cta" id="download">
+      <a class="btn" href="https://github.com/hsnain45/clipforge/releases/tag/clipforge-apk">Download the beta APK</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+    <p class="fine">Closed beta · Android · ~20 MB · GitHub sign-in required while the beta is private</p>
+    <div class="strip">
+      <span class="chip"><b>0</b> ads</span>
+      <span class="chip"><b>0</b> permissions</span>
+      <span class="chip"><b>0</b> data collected</span>
+      <span class="chip"><b>130/130</b> tests passing</span>
+      <span class="chip">Urdu &amp; RTL subtitles</span>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Built subtitles-first, not subtitles-last</h2>
+    <p class="sub">Most editors bolt captions on at the end. ClipForge starts with them — and keeps everything else just as private and simple.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">💬</div><h3>A real subtitle editor</h3><p>Add, split, merge, move and retime subtitle blocks with timing validation, and preview them inside the 9:16 safe area so platform UI never covers your words.</p></div>
+      <div class="card"><div class="ic">🌍</div><h3>Urdu &amp; RTL done right</h3><p>Full right-to-left support for Urdu, Arabic and Hebrew, plus mixed-direction text — stored and exported in correct logical order.</p></div>
+      <div class="card"><div class="ic">📄</div><h3>Standard .srt files</h3><p>Import and export standard SRT subtitle files (UTF-8). Exports ship with a sidecar .srt next to your video, ready for any platform.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Nothing leaves your phone</h3><p>ClipForge has no internet permission and no servers. You pick files with the system picker; originals are never modified. Read the full <a href="privacy.html">privacy policy</a>.</p></div>
+      <div class="card"><div class="ic">✂️</div><h3>Non-destructive editing</h3><p>Trim and rotate on a copy of your settings, never on your file. Change your mind any time — the original stays untouched.</p></div>
+      <div class="card"><div class="ic">📦</div><h3>Reliable local export</h3><p>Progress, cancel, low-storage checks before an export starts, and clean recovery when one can't finish. No surprise failures at 99%.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How to use ClipForge</h2>
+    <p class="sub">From install to a subtitled video in five steps.</p>
+    <div class="steps">
+      <div class="step"><h3>Install &amp; import</h3><p>Install the APK, open ClipForge, and pick a video with the system file picker. No account, no sign-up.</p></div>
+      <div class="step"><h3>Trim &amp; adjust</h3><p>Open the editor to trim the clip and rotate it. Your original file is never changed.</p></div>
+      <div class="step"><h3>Add subtitles</h3><p>Tap the CC button, type your lines, set their timing, or import an existing .srt file. Urdu works out of the box.</p></div>
+      <div class="step"><h3>Preview</h3><p>Watch the video with subtitles in the safe-area preview, exactly as your viewers will see them.</p></div>
+      <div class="step"><h3>Export &amp; share</h3><p>Export locally and save the video plus its .srt wherever you choose — then post it anywhere.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Free forever. Pro is honest.</h2>
+    <p class="sub">Importing, editing, subtitles, SRT and standard export are free forever. Pro starts with 60 days of free access — and if it ever expires, only Pro features lock. Your projects, subtitles and exports are always yours.</p>
+    <div class="prices">
+      <div class="price"><h3>Free</h3><div class="amt">$0 <span>forever</span></div>
+        <ul><li>Import &amp; preview</li><li>Trim &amp; rotate editor</li><li>Full subtitle editor + SRT import/export</li><li>Standard export with .srt sidecar</li><li>No ads, no watermark</li></ul></div>
+      <div class="price pro"><h3>Pro — Monthly</h3><div class="amt">$0.99 <span>/ month</span></div>
+        <ul><li>Everything in Free</li><li>Advanced re-encode pack (coming soon): crop, aspect change, volume, burned-in subtitles</li><li>60 days of Pro access to start</li><li>Cancel anytime — access runs to the period end</li></ul></div>
+      <div class="price pro"><h3>Pro — Yearly</h3><div class="amt">$6.99 <span>/ year</span></div>
+        <ul><li>Everything in Pro Monthly</li><li>Save $4.89 vs a year of monthly — about five months free</li><li>60 days of Pro access to start</li><li>Cancel anytime — access runs to the period end</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap row">
+  <span>© 2026 ClipForge · Offline-first, subtitle-first video editing.</span>
+  <nav><a href="privacy.html">Privacy Policy</a><a href="https://github.com/hsnain45/clipforge">GitHub</a><a href="#download">Download</a></nav>
+</div></footer>
+</body>
+</html>
